@@ -11,9 +11,9 @@ Version: 1.0.0, debug build. This build is for testing only.
 
 ## Download the app
 
-[Download TeamTalkShield-debug.apk](https://tmpfiles.org/dl/1796859016.edc2266284177416/wAAUIgtghC6F/teamtalkshield-debug.apk)
+[Download TeamTalkShield-debug.apk](https://github.com/Anthon43/teamtalkshield/releases/download/v1.0.0-debug/TeamTalkShield-debug.apk)
 
-This is a debug build for testing. The file is 18 MB. The link is temporary and stops working after about one hour.
+This is a debug build for testing. The file is 18 MB.
 
 ## Install
 
