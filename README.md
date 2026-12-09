@@ -9,6 +9,12 @@ An Android app to watch your own TeamTalk 5 servers.
 
 Version: 1.0.0, debug build. This build is for testing only.
 
+## Download the app
+
+[Download TeamTalkShield-debug.apk](https://tmpfiles.org/dl/1796859016.edc2266284177416/wAAUIgtghC6F/teamtalkshield-debug.apk)
+
+This is a debug build for testing. The file is 18 MB. The link is temporary and stops working after about one hour.
+
 ## Install
 
 1. Download `TeamTalkShield-debug.apk` on your phone.
@@ -18,7 +24,3 @@ Version: 1.0.0, debug build. This build is for testing only.
 5. Add your server, then tap Connect.
 
 Needs Android 8.0 or newer.
-
-## Download
-
-Get the APK from the Releases page of this repository.
