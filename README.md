@@ -7,11 +7,11 @@ An Android app to watch your own TeamTalk 5 servers.
 - Can warn you about spam, bad words and chat keywords. Alerts are off by default.
 - All data stays on the phone.
 
-Version: 1.0.0, debug build. This build is for testing only.
+Version: 1.0.1, debug build. This build is for testing only.
 
 ## Download the app
 
-[Download TeamTalkShield-debug.apk](https://github.com/Anthon43/teamtalkshield/releases/download/v1.0.0-debug/TeamTalkShield-debug.apk)
+[Download TeamTalkShield-debug.apk](https://github.com/Anthon43/teamtalkshield/releases/download/v1.0.1-debug/TeamTalkShield-debug.apk)
 
 This is a debug build for testing. The file is 18 MB.
 
@@ -21,6 +21,6 @@ This is a debug build for testing. The file is 18 MB.
 2. When Android warns you, allow installs from this source.
 3. Open the file and tap Install.
 4. Open TeamTalk Shield and allow notifications.
-5. Add your server, then tap Connect.
+5. Tap "Add server", enter your server and login, then tap Save.
 
 Needs Android 8.0 or newer.
