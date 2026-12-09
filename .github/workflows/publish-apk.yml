@@ -1,0 +1,65 @@
+name: Publish debug APK
+
+# Manual only. Run it from the Actions tab.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the APK
+        env:
+          APK_URL: https://tmpfiles.org/dl/1796859016.edc2266284177416/wAAUIgtghC6F/teamtalkshield-debug.apk
+          EXPECTED_SHA256: e29dbb92d36f7e8b3a6c22ebdf5175ad71cbd763f5e9c5bb12d367dc505b6b62
+        run: |
+          set -euo pipefail
+          mkdir -p dist download
+          curl -fsSL --retry 3 --max-time 600 -o /tmp/download.apk "$APK_URL"
+          cp /tmp/download.apk dist/TeamTalkShield-debug.apk
+          echo "sha256 of the download: $(sha256sum /tmp/download.apk | cut -d' ' -f1)"
+          echo "sha256 of dist/TeamTalkShield-debug.apk: $(sha256sum dist/TeamTalkShield-debug.apk | cut -d' ' -f1)"
+          got=$(sha256sum /tmp/download.apk | cut -d' ' -f1)
+          copy=$(sha256sum dist/TeamTalkShield-debug.apk | cut -d' ' -f1)
+          if [ "$got" != "$copy" ]; then
+            echo "ERROR: the two sha256 values differ"
+            exit 1
+          fi
+          if [ "$got" != "$EXPECTED_SHA256" ]; then
+            echo "ERROR: sha256 is not the expected APK"
+            exit 1
+          fi
+          cp /tmp/download.apk download/TeamTalkShield-debug.apk
+          ls -l download/TeamTalkShield-debug.apk
+
+      - name: Commit the APK
+        run: |
+          set -euo pipefail
+          git config user.name "Anthon43"
+          git config user.email "anthonycadiente634@gmail.com"
+          git add download/TeamTalkShield-debug.apk
+          if git diff --cached --quiet; then
+            echo "APK already committed"
+          else
+            git commit -m "Add debug APK to download folder"
+            git push
+          fi
+
+      - name: Attach the APK to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if gh release view v1.0.0-debug >/dev/null 2>&1; then
+            echo "Release exists"
+          else
+            gh release create v1.0.0-debug --title "TeamTalk Shield 1.0.0 debug APK" \
+              --notes "Debug build of TeamTalk Shield. For testing only. Version 1.0.0."
+          fi
+          gh release upload v1.0.0-debug download/TeamTalkShield-debug.apk --clobber
+          gh release view v1.0.0-debug --json assets --jq '.assets[] | "\(.name) \(.size)"'
