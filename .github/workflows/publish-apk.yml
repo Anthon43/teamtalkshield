@@ -15,8 +15,8 @@ jobs:
 
       - name: Download the APK
         env:
-          APK_URL: https://tmpfiles.org/dl/1796860604.b6afb4a0d6dd3ab3/w8AzIDX1kJ9i/teamtalkshield-1.0.1-debug.apk
-          EXPECTED_SHA256: ddf73275f3a1b38b4019b084c6e9ea1876262b0e70b211852f7483ef6c40eb2b
+          APK_URL: https://tmpfiles.org/dl/1796862929.cda16fa060009499/wMA8IHjlfYau/teamtalkshield-1.0.2-debug.apk
+          EXPECTED_SHA256: 1d20c329b1652288dec6dfb3872c5f176a549c36dc134df43c48279b48fc5480
         run: |
           set -euo pipefail
           mkdir -p dist download
@@ -39,7 +39,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "APK already committed"
           else
-            git commit -m "Update debug APK to 1.0.1"
+            git commit -m "Update debug APK to 1.0.2"
             git push
           fi
 
@@ -48,11 +48,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if gh release view v1.0.1-debug >/dev/null 2>&1; then
+          if gh release view v1.0.2-debug >/dev/null 2>&1; then
             echo "Release exists"
           else
-            gh release create v1.0.1-debug --title "TeamTalk Shield 1.0.1 debug APK" \
-              --notes "Debug build of TeamTalk Shield. For testing only. Version 1.0.1. Adds a spoken Add server button and spoken labels on all controls."
+            gh release create v1.0.2-debug --title "TeamTalk Shield 1.0.2 debug APK" \
+              --notes "Debug build of TeamTalk Shield. For testing only. Version 1.0.2. Adds admin login, auto-kick rules, and a kick line in the log."
           fi
-          gh release upload v1.0.1-debug download/TeamTalkShield-debug.apk --clobber
-          gh release view v1.0.1-debug --json assets --jq '.assets[] | "\(.name) \(.size)"'
+          gh release upload v1.0.2-debug download/TeamTalkShield-debug.apk --clobber
+          gh release view v1.0.2-debug --json assets --jq '.assets[] | "\(.name) \(.size)"'
