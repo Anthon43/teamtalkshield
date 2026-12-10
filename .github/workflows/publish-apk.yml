@@ -15,8 +15,8 @@ jobs:
 
       - name: Download the APK
         env:
-          PAGE_URL: https://tmpfiles.org/w6APIASCAfhy/app-debug.apk
-          EXPECTED_SHA256: 1e40bbcec350d8bc5bee385cea97f2dedc6a35a81288d8f94b39f30e33442ee0
+          PAGE_URL: https://tmpfiles.org/wGAZIfGgfiFV/app-debug.apk
+          EXPECTED_SHA256: 09b2439583906d32b4975542b51092dec8c94f4ac20cf0de9276cc22ec4ead42
         run: |
           set -euo pipefail
           mkdir -p dist download
@@ -46,7 +46,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "APK already committed"
           else
-            git commit -m "Update debug APK to 1.0.7"
+            git commit -m "Update debug APK to 1.0.8"
             git push
           fi
 
@@ -55,11 +55,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if gh release view v1.0.7-debug >/dev/null 2>&1; then
+          if gh release view v1.0.8-debug >/dev/null 2>&1; then
             echo "Release exists"
           else
-            gh release create v1.0.7-debug --title "TeamTalk Shield 1.0.7 debug APK" \
-              --notes "Debug build of TeamTalk Shield. For testing only. Version 1.0.7. The developer key check now looks at letters and digits only, so any dash, space or letter case is fine."
+            gh release create v1.0.8-debug --title "TeamTalk Shield 1.0.8 debug APK" \
+              --notes "Debug build of TeamTalk Shield. For testing only. Version 1.0.8. Text messages now use the TeamTalk message command, so the login broadcast, the private messages and the chat log work. Incoming chat is read from the messagedeliver event."
           fi
-          gh release upload v1.0.7-debug download/TeamTalkShield-debug.apk --clobber
-          gh release view v1.0.7-debug --json assets --jq '.assets[] | "\(.name) \(.size)"'
+          gh release upload v1.0.8-debug download/TeamTalkShield-debug.apk --clobber
+          gh release view v1.0.8-debug --json assets --jq '.assets[] | "\(.name) \(.size)"'
