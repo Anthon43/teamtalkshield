@@ -5,13 +5,14 @@ An Android app to watch your own TeamTalk 5 servers.
 - Shows server status, users online, joins and leaves, channel moves and chat.
 - Keeps a local event log you can search and filter.
 - Can warn you about spam, bad words and chat keywords. Alerts are off by default.
+- Can kick unwanted logins when an admin login is set.
 - All data stays on the phone.
 
-Version: 1.0.1, debug build. This build is for testing only.
+Version: 1.0.2, debug build. This build is for testing only.
 
 ## Download the app
 
-[Download TeamTalkShield-debug.apk](https://github.com/Anthon43/teamtalkshield/releases/download/v1.0.1-debug/TeamTalkShield-debug.apk)
+[Download TeamTalkShield-debug.apk](https://github.com/Anthon43/teamtalkshield/releases/download/v1.0.2-debug/TeamTalkShield-debug.apk)
 
 This is a debug build for testing. The file is 18 MB.
 
