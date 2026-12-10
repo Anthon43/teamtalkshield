@@ -15,14 +15,21 @@ jobs:
 
       - name: Download the APK
         env:
-          APK_URL: https://tmpfiles.org/dl/1796867090.25d5ad3704baee3f/w2AQIxvL1MUL/teamtalkshield-1.0.4-debug.apk
+          PAGE_URL: https://tmpfiles.org/dl/w2AQIxvL1MUL/teamtalkshield-1.0.4-debug.apk
           EXPECTED_SHA256: cbb2ddef22f7d05ecfb5475facabbeb0e7f806c5d43a8a8cc887b710be85c147
         run: |
           set -euo pipefail
           mkdir -p dist download
-          curl -fsSL --retry 3 --max-time 600 -o /tmp/download.apk "$APK_URL"
-          echo "sha256 of the download: $(sha256sum /tmp/download.apk | cut -d' ' -f1)"
+          page=$(curl -fsSL --retry 3 --max-time 120 "$PAGE_URL")
+          link=$(printf '%s' "$page" | grep -o 'https://tmpfiles.org/dl/[0-9][^\"]*' | head -n 1)
+          echo "signed link found: ${link:+yes}"
+          if [ -z "$link" ]; then
+            echo "ERROR: no download link on the page"
+            exit 1
+          fi
+          curl -fsSL --retry 3 --max-time 600 -o /tmp/download.apk "$link"
           got=$(sha256sum /tmp/download.apk | cut -d' ' -f1)
+          echo "sha256 of the download: $got"
           if [ "$got" != "$EXPECTED_SHA256" ]; then
             echo "ERROR: sha256 is not the expected APK"
             exit 1
