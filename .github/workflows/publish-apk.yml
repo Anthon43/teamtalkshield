@@ -15,8 +15,8 @@ jobs:
 
       - name: Download the APK
         env:
-          APK_URL: https://tmpfiles.org/dl/1796862929.cda16fa060009499/wMA8IHjlfYau/teamtalkshield-1.0.2-debug.apk
-          EXPECTED_SHA256: 1d20c329b1652288dec6dfb3872c5f176a549c36dc134df43c48279b48fc5480
+          APK_URL: https://tmpfiles.org/dl/1796865863.fe8b59284f911cd4/wVA9IdaEsm3y/teamtalkshield-1.0.3-debug.apk
+          EXPECTED_SHA256: ecec52771d4daa31873202032f2f9f383af480b4cf499d81d8784abaca459da8
         run: |
           set -euo pipefail
           mkdir -p dist download
@@ -39,7 +39,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "APK already committed"
           else
-            git commit -m "Update debug APK to 1.0.2"
+            git commit -m "Update debug APK to 1.0.3"
             git push
           fi
 
@@ -48,11 +48,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if gh release view v1.0.2-debug >/dev/null 2>&1; then
+          if gh release view v1.0.3-debug >/dev/null 2>&1; then
             echo "Release exists"
           else
-            gh release create v1.0.2-debug --title "TeamTalk Shield 1.0.2 debug APK" \
-              --notes "Debug build of TeamTalk Shield. For testing only. Version 1.0.2. Adds admin login, auto-kick rules, and a kick line in the log."
+            gh release create v1.0.3-debug --title "TeamTalk Shield 1.0.3 debug APK" \
+              --notes "Debug build of TeamTalk Shield. For testing only. Version 1.0.3. Adds the developer key screen, the About screen, voice recording, login broadcast and private messages."
           fi
-          gh release upload v1.0.2-debug download/TeamTalkShield-debug.apk --clobber
-          gh release view v1.0.2-debug --json assets --jq '.assets[] | "\(.name) \(.size)"'
+          gh release upload v1.0.3-debug download/TeamTalkShield-debug.apk --clobber
+          gh release view v1.0.3-debug --json assets --jq '.assets[] | "\(.name) \(.size)"'
