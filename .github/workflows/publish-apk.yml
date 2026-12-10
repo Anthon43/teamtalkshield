@@ -15,8 +15,8 @@ jobs:
 
       - name: Download the APK
         env:
-          PAGE_URL: https://tmpfiles.org/wbA3I1FzepRX/app-debug.apk
-          EXPECTED_SHA256: bca6c892d6e94e108db7a8538abb669a4552daa749b497b1afcf3a4c1aa02742
+          PAGE_URL: https://tmpfiles.org/w6APIASCAfhy/app-debug.apk
+          EXPECTED_SHA256: 1e40bbcec350d8bc5bee385cea97f2dedc6a35a81288d8f94b39f30e33442ee0
         run: |
           set -euo pipefail
           mkdir -p dist download
@@ -46,7 +46,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "APK already committed"
           else
-            git commit -m "Update debug APK to 1.0.6"
+            git commit -m "Update debug APK to 1.0.7"
             git push
           fi
 
@@ -55,11 +55,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if gh release view v1.0.6-debug >/dev/null 2>&1; then
+          if gh release view v1.0.7-debug >/dev/null 2>&1; then
             echo "Release exists"
           else
-            gh release create v1.0.6-debug --title "TeamTalk Shield 1.0.6 debug APK" \
-              --notes "Debug build of TeamTalk Shield. For testing only. Version 1.0.6. The developer key now ignores spaces, hidden characters and letter case, so a pasted key works."
+            gh release create v1.0.7-debug --title "TeamTalk Shield 1.0.7 debug APK" \
+              --notes "Debug build of TeamTalk Shield. For testing only. Version 1.0.7. The developer key check now looks at letters and digits only, so any dash, space or letter case is fine."
           fi
-          gh release upload v1.0.6-debug download/TeamTalkShield-debug.apk --clobber
-          gh release view v1.0.6-debug --json assets --jq '.assets[] | "\(.name) \(.size)"'
+          gh release upload v1.0.7-debug download/TeamTalkShield-debug.apk --clobber
+          gh release view v1.0.7-debug --json assets --jq '.assets[] | "\(.name) \(.size)"'
