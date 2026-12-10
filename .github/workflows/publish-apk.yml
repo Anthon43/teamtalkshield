@@ -15,8 +15,8 @@ jobs:
 
       - name: Download the APK
         env:
-          PAGE_URL: https://tmpfiles.org/wGAZIfGgfiFV/app-debug.apk
-          EXPECTED_SHA256: 09b2439583906d32b4975542b51092dec8c94f4ac20cf0de9276cc22ec4ead42
+          PAGE_URL: https://tmpfiles.org/wuAhFtJZhGlp/app-debug.apk
+          EXPECTED_SHA256: 9dc0b4756bce2a6efc37b44ce423c86fa931c42e217d1e607794b3954217d479
         run: |
           set -euo pipefail
           mkdir -p dist download
@@ -46,7 +46,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "APK already committed"
           else
-            git commit -m "Update debug APK to 1.0.8"
+            git commit -m "Update debug APK to 1.0.9"
             git push
           fi
 
@@ -55,11 +55,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if gh release view v1.0.8-debug >/dev/null 2>&1; then
+          if gh release view v1.0.9-debug >/dev/null 2>&1; then
             echo "Release exists"
           else
-            gh release create v1.0.8-debug --title "TeamTalk Shield 1.0.8 debug APK" \
-              --notes "Debug build of TeamTalk Shield. For testing only. Version 1.0.8. Text messages now use the TeamTalk message command, so the login broadcast, the private messages and the chat log work. Incoming chat is read from the messagedeliver event."
+            gh release create v1.0.9-debug --title "TeamTalk Shield 1.0.9 debug APK" \
+              --notes "Debug build of TeamTalk Shield. For testing only. Version 1.0.9. Users seen during login are kept, so the login broadcast and the private messages now send. The joined event is read. New Server traffic screen shows every line sent and received. The app sends one hello line in the channel after it joins."
           fi
-          gh release upload v1.0.8-debug download/TeamTalkShield-debug.apk --clobber
-          gh release view v1.0.8-debug --json assets --jq '.assets[] | "\(.name) \(.size)"'
+          gh release upload v1.0.9-debug download/TeamTalkShield-debug.apk --clobber
+          gh release view v1.0.9-debug --json assets --jq '.assets[] | "\(.name) \(.size)"'
