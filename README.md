@@ -3,7 +3,7 @@
 An Android app to watch your own TeamTalk 5 servers.
 
 - Shows server status, users online, joins and leaves, channel moves and chat.
-- Kducks a local event log you can search and filter.
+- Keeps a local event log you can search and filter.
 - Can warn you about spam, bad words and chat keywords. Alerts are off by default.
 - Can kick unwanted logins when an admin login is set.
 - Can stay in one channel and watch its activity.
