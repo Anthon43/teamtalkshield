@@ -6,7 +6,6 @@ on:
 
 permissions:
   contents: write
-
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -15,8 +14,8 @@ jobs:
 
       - name: Download the APK
         env:
-          PAGE_URL: https://tmpfiles.org/wuAhFtJZhGlp/app-debug.apk
-          EXPECTED_SHA256: 9dc0b4756bce2a6efc37b44ce423c86fa931c42e217d1e607794b3954217d479
+          PAGE_URL: https://tmpfiles.org/wfAAFx7Pe4DK/app-debug.apk
+          EXPECTED_SHA256: 9db03c1aca8fa8c9a0e1705fc0e267e92a9f458dbf8ea305b70c9afb361608cc
         run: |
           set -euo pipefail
           mkdir -p dist download
@@ -46,7 +45,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "APK already committed"
           else
-            git commit -m "Update debug APK to 1.0.9"
+            git commit -m "Update debug APK to 1.0.10"
             git push
           fi
 
@@ -55,11 +54,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if gh release view v1.0.9-debug >/dev/null 2>&1; then
+          if gh release view v1.0.10-debug >/dev/null 2>&1; then
             echo "Release exists"
           else
-            gh release create v1.0.9-debug --title "TeamTalk Shield 1.0.9 debug APK" \
-              --notes "Debug build of TeamTalk Shield. For testing only. Version 1.0.9. Users seen during login are kept, so the login broadcast and the private messages now send. The joined event is read. New Server traffic screen shows every line sent and received. The app sends one hello line in the channel after it joins."
+            gh release create v1.0.10-debug --title "TeamTalk Shield 1.0.10 debug APK" \
+              --notes "Debug build of TeamTalk Shield. For testing only. Version 1.0.10. The app now stays upright in portrait. Auto-ban with rules, bad words with no limit, a Join muted switch, a working update check with a Check now button, and auto download of the update. Every blocked action now shows a message on screen and writes one line in the log."
           fi
-          gh release upload v1.0.9-debug download/TeamTalkShield-debug.apk --clobber
-          gh release view v1.0.9-debug --json assets --jq '.assets[] | "\(.name) \(.size)"'
+          gh release upload v1.0.10-debug download/TeamTalkShield-debug.apk --clobber
+          gh release view v1.0.10-debug --json assets -jq '.assets[] | "\(.name) \(.size)"'
