@@ -61,4 +61,4 @@ jobs:
               --notes "Debug build of TeamTalk Shield. For testing only. Version 1.0.11, versionCode 12."
           fi
           gh release upload v1.0.11-debug download/TeamTalkShield-debug.apk --clobber
-          gh release view v1.0.11-debug --json assets -jq '.assets[] | "\(.name) \(.size)"'
+          gh release view v1.0.11-debug --json assets --jq '.assets[] | "\(.name) \(.size)"'
