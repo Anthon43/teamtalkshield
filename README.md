@@ -1,29 +1,54 @@
 # TeamTalk Shield
 
-An Android app to watch your own TeamTalk 5 servers.
+A read-only Android monitor for TeamTalk 5 servers, made for Anthony.
 
-- Shows server status, users online, joins and leaves, channel moves and chat.
-- Keeps a local event log you can search and filter.
-- Can warn you about spam, bad words and chat keywords. Alerts are off by default.
-- Can kick unwanted logins when an admin login is set.
-- Can stay in one channel and watch its activity.
-- Checks GitHub for a newer version and offers the download.
-- All data stays on the phone.
+## What it does
 
-Version: 1.0.4, debug build. This build is for testing only.
+- Saves several TeamTalk servers (host, TCP/UDP port, nickname, username, password).
+- Connects to one or more servers and shows live status.
+- Shows users online, joins, leaves, channel moves, channel chat and private messages to the account.
+- Keeps a local event log (Room database) with filter and search.
+- Detects spam (message rate and repeated text) and bad words. Both are separate log event types.
+- Sends optional alerts for server up/down, watched users, keywords, spam and bad words. All off by default.
 
-## Download the app
+Passwords are stored with the Android Keystore (EncryptedSharedPreferences).
+Monitoring runs in a foreground service so it continues with the screen off.
 
-[Download TeamTalkShield-debug.apk](https://github.com/Anthon43/teamtalkshield/releases/download/v1.0.4-debug/TeamTalkShield-debug.apk)
+## What it does not do
 
-This is a debug build for testing. The file is 18 MB.
+- No voice, video, file transfer or admin actions.
+- No talk-back chat. The Chat tab is read-only.
+- It cannot see other users' private messages. TeamTalk sends those only to the recipient.
 
-## Install
+## Build
 
-1. Download `TeamTalkShield-debug.apk` on your phone.
-2. When Android warns you, allow installs from this source.
-3. Open the file and tap Install.
-4. Open TeamTalk Shield and allow notifications.
-5. Tap "Add server", enter your server and login, then tap Save.
+Requirements: JDK 17, Android SDK with platform 35.
 
-Needs Android 8.0 or newer.
+```
+sh gradlew assembleDebug
+sh gradlew testDebugUnitTest
+```
+
+The Gradle wrapper jar (`gradle/wrapper/gradle-wrapper.jar`) is not in this repository.
+To use `./gradlew`, run `gradle wrapper --gradle-version 8.9` once, or open the folder in Android Studio.
+On a fresh clone, run `chmod +x gradlew` before `./gradlew`.
+
+The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+
+Or open the folder in Android Studio and press Run.
+
+## Project layout
+
+- `app/src/main/java/com/anthony/teamtalkshield/data` – Room entities, DAOs, settings, password store.
+- `app/src/main/java/com/anthony/teamtalkshield/protocol` – TeamTalk text protocol parser and TCP/TLS client.
+- `app/src/main/java/com/anthony/teamtalkshield/detect` – spam and bad word rules.
+- `app/src/main/java/com/anthony/teamtalkshield/monitor` – connection engine and foreground service.
+- `app/src/main/java/com/anthony/teamtalkshield/ui` – Compose screens and theme.
+- `app/src/main/assets/badwords.txt` – default bad word list.
+- `app/src/test` – unit tests for the parser and the detection rules.
+
+## TeamTalk protocol note
+
+The official TeamTalk Java SDK is not on Maven and needs native libraries, so this app uses a small
+native Kotlin client for the TeamTalk TCP text protocol (the same approach as public text clients).
+Only voice and video use the binary UDP protocol, and this app does not use those.

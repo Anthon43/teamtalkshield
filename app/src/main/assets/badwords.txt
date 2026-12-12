@@ -1,0 +1,11 @@
+# TeamTalk Shield - default bad word list
+# One word or phrase per line. Lines starting with # are ignored.
+# Keep it short and mild. Add or remove words on the Bad words screen.
+idiot
+stupid
+moron
+jackass
+dumbass
+loser
+jerk
+shut up

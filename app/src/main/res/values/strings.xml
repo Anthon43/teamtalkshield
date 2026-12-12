@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TeamTalk Shield</string>
+    <string name="monitor_channel_name">Monitoring</string>
+    <string name="alerts_status_channel">Server alerts</string>
+    <string name="alerts_activity_channel">Activity alerts</string>
+</resources>
